@@ -1609,19 +1609,39 @@
       }
       html,
       body {
+        width: 100%;
         height: 100%;
         margin: 0;
         padding: 0;
+        overflow: hidden;
+        overscroll-behavior: none;
         background-color: #ffffff;
       }
       #app-shell {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
         width: 100%;
-        height: 100vh;
+        height: 100%;
         height: 100dvh;
         max-width: 430px;
         margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background-color: #ffffff;
         padding-top: env(safe-area-inset-top);
         padding-bottom: env(safe-area-inset-bottom);
+      }
+      #app-screens-container {
+        min-height: 0;
+      }
+      .app-screen {
+        min-height: 0;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
       }
       @media (min-width: 480px) {
         body {
@@ -1634,10 +1654,10 @@
       }
     </style>
   </head>
-  <body class="w-full bg-white text-black font-sans overflow-x-hidden selection:bg-black selection:text-white">
-    <main id="app-shell" class="w-full flex flex-col overflow-hidden relative bg-white">
+  <body class="w-full bg-white text-black font-sans overflow-hidden selection:bg-black selection:text-white">
+    <main id="app-shell" class="w-full flex flex-col overflow-hidden bg-white">
             <!-- Persistent Top Bar -->
-            <div id="app-topbar" class="sticky top-0 z-30 w-full bg-white border-b-2 border-black px-3 py-2.5 flex items-center justify-between min-h-[52px]">
+            <div id="app-topbar" class="shrink-0 relative z-30 w-full bg-white border-b-2 border-black px-3 py-2.5 flex items-center justify-between min-h-[52px]">
               <div class="w-12 flex items-center justify-start">
                 <button
                   id="topbar-back-btn"
@@ -1674,7 +1694,7 @@
             </div>
 
             <!-- Main Pages Container (Show/Hide by ID) -->
-            <div class="flex-1 flex flex-col overflow-hidden relative">
+            <div id="app-screens-container" class="flex-1 flex flex-col overflow-hidden relative">
               <!-- 1. PAGINA SFIDE -->
               <section id="page-sfide" class="app-screen flex-1 overflow-y-auto px-4 py-4 space-y-5 bg-white text-black">
                 <div class="flex items-center gap-2 pb-1 border-b border-neutral-300">
@@ -2177,7 +2197,7 @@
             <nav
               id="bottom-nav-bar"
               aria-label="Navigazione principale"
-              class="sticky bottom-0 z-30 w-full bg-white border-t-2 border-black grid grid-cols-4 items-center px-2 py-1.5 min-h-[58px]"
+              class="shrink-0 relative z-30 w-full bg-white border-t-2 border-black grid grid-cols-4 items-center px-2 py-1.5 min-h-[58px]"
             >
               <button
                 type="button"
@@ -2743,6 +2763,10 @@
             state.activeMainTab = pageId;
           }
           renderAll();
+          const targetPage = document.getElementById('page-' + pageId);
+          if (targetPage) {
+            targetPage.scrollTop = 0;
+          }
         }
 
         function navigateBack() {
