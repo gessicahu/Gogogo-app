@@ -2,7 +2,7 @@
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>GoLand Mobile Wireframe (iPhone 17 Pro Max)</title>
     <meta
       name="description"
@@ -1607,139 +1607,35 @@
       .animate-spin-once {
         animation: spinSlow 0.45s linear;
       }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: #ffffff;
+      }
+      #app-shell {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        max-width: 430px;
+        margin: 0 auto;
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      @media (min-width: 480px) {
+        body {
+          background-color: #f5f5f5;
+        }
+        #app-shell {
+          border-left: 1px solid #d4d4d4;
+          border-right: 1px solid #d4d4d4;
+        }
+      }
     </style>
   </head>
-  <body class="min-h-screen w-full bg-neutral-200 text-black flex flex-col items-center justify-start p-2 sm:p-6 font-sans relative overflow-x-hidden selection:bg-black selection:text-white">
-    <!-- Background blueprint grid for wireframe workbench -->
-    <div class="fixed inset-0 pointer-events-none opacity-25 wireframe-dots"></div>
-
-    <!-- Top Workbench Toolbar -->
-    <header class="relative z-20 w-full max-w-4xl bg-white border-2 border-black rounded-2xl p-3 shadow-[4px_4px_0px_#000] mb-4 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 rounded-lg bg-black text-white flex items-center justify-center font-bold">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
-            <path d="M12 18h.01"></path>
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-xs font-mono font-black uppercase tracking-wider text-black">
-              iPhone 17 Pro Max
-            </h1>
-            <span class="text-[10px] font-mono bg-neutral-100 border border-black px-1.5 py-0.5 rounded font-bold">
-              Low-Fidelity Wireframe B&amp;W
-            </span>
-          </div>
-          <p class="text-[11px] text-neutral-600 hidden sm:block">
-            Mockup mobile interattivo a 9 pagine · Bianco e nero (HTML5 Statico)
-          </p>
-        </div>
-      </div>
-
-      <!-- Action Controls -->
-      <div class="flex items-center gap-2 ml-auto">
-        <button
-          id="btn-zoom-toggle"
-          type="button"
-          title="Adatta zoom schermo"
-          class="flex items-center gap-1.5 py-1 px-2.5 rounded-lg border border-black text-xs font-mono bg-neutral-100 hover:bg-neutral-200 transition-colors cursor-pointer"
-        >
-          <svg id="icon-zoom-in" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
-            <line x1="11" x2="11" y1="8" y2="14"></line>
-            <line x1="8" x2="14" y1="11" y2="11"></line>
-          </svg>
-          <svg id="icon-zoom-out" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
-            <line x1="8" x2="14" y1="11" y2="11"></line>
-          </svg>
-          <span id="zoom-label">Zoom 100%</span>
-        </button>
-
-        <button
-          id="btn-reset-demo"
-          type="button"
-          title="Ripristina dati demo iniziali"
-          class="flex items-center gap-1.5 py-1 px-2.5 rounded-lg border border-black text-xs font-mono bg-white hover:bg-neutral-100 transition-colors cursor-pointer"
-        >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-            <path d="M3 3v5h5"></path>
-          </svg>
-          <span class="hidden sm:inline">Reset Demo</span>
-        </button>
-      </div>
-
-      <!-- Screen quick navigator bar -->
-      <div id="quick-nav-bar" class="w-full pt-2 border-t border-neutral-300 flex flex-wrap items-center gap-1 text-xs">
-        <span class="text-[10px] font-mono text-neutral-500 uppercase whitespace-nowrap shrink-0 mr-1">
-          Naviga Schermata:
-        </span>
-        <button type="button" data-nav="sfide" class="quick-nav-btn px-2 py-0.5 rounded-md border text-[11px] font-mono whitespace-nowrap shrink-0 transition-colors cursor-pointer">1. Sfide</button>
-        <button type="button" data-nav="goland" class="quick-nav-btn px-2 py-0.5 rounded-md border text-[11px] font-mono whitespace-nowrap shrink-0 transition-colors cursor-pointer">2. GoLand</button>
-        <button type="button" data-nav="casa" class="quick-nav-btn px-2 py-0.5 rounded-md border text-[11px] font-mono whitespace-nowrap shrink-0 transition-colors cursor-pointer">3. Casa</button>
-        <button type="button" data-nav="arredi" class="quick-nav-btn px-2 py-0.5 rounded-md border text-[11px] font-mono whitespace-nowrap shrink-0 transition-colors cursor-pointer">4. Arredi</button>
-        <button type="button" data-nav="negozio" class="quick-nav-btn px-2 py-0.5 rounded-md border text-[11px] font-mono whitespace-nowrap shrink-0 transition-colors cursor-pointer">5. Negozio</button>
-        <button type="button" data-nav="diario" class="quick-nav-btn px-2 py-0.5 rounded-md border text-[11px] font-mono whitespace-nowrap shrink-0 transition-colors cursor-pointer">6. Diario</button>
-        <button type="button" data-nav="dettaglio_sfida" class="quick-nav-btn px-2 py-0.5 rounded-md border text-[11px] font-mono whitespace-nowrap shrink-0 transition-colors cursor-pointer">7. bere caffè</button>
-        <button type="button" data-nav="profilo" class="quick-nav-btn px-2 py-0.5 rounded-md border text-[11px] font-mono whitespace-nowrap shrink-0 transition-colors cursor-pointer">8. Profilo</button>
-        <button type="button" data-nav="dati" class="quick-nav-btn px-2 py-0.5 rounded-md border text-[11px] font-mono whitespace-nowrap shrink-0 transition-colors cursor-pointer">9. Dati</button>
-        <button type="button" data-nav="preferenze" class="quick-nav-btn px-2 py-0.5 rounded-md border text-[11px] font-mono whitespace-nowrap shrink-0 transition-colors cursor-pointer">10. Preferenze</button>
-        <button type="button" data-nav="notifiche" class="quick-nav-btn px-2 py-0.5 rounded-md border text-[11px] font-mono whitespace-nowrap shrink-0 transition-colors cursor-pointer">11. Notifiche</button>
-      </div>
-    </header>
-
-    <!-- Main iPhone 17 Pro Max Bezel Frame -->
-    <main id="phone-scale-wrapper" class="relative z-10 transition-transform origin-top scale-[0.78] sm:scale-[0.80]">
-      <div
-        style="width: 430px; height: 915px;"
-        class="relative max-w-[94vw] bg-black rounded-[52px] p-[10px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5),_0_0_0_2px_#52525b] border-4 border-neutral-900 flex flex-col overflow-hidden"
-      >
-        <!-- Outer edge hardware buttons -->
-        <div class="absolute -left-[14px] top-28 w-[4px] h-12 bg-neutral-800 rounded-l-md border border-neutral-900"></div>
-        <div class="absolute -left-[14px] top-44 w-[4px] h-12 bg-neutral-800 rounded-l-md border border-neutral-900"></div>
-        <div class="absolute -right-[14px] top-32 w-[4px] h-16 bg-neutral-800 rounded-r-md border border-neutral-900"></div>
-
-        <!-- iPhone 17 Pro Max Display Screen -->
-        <div class="w-full h-full bg-white rounded-[44px] overflow-hidden flex flex-col relative border-2 border-black">
-          <!-- iOS Status Bar with Dynamic Island -->
-          <div class="w-full h-11 bg-white shrink-0 px-6 pt-2 pb-1 flex items-center justify-between text-black relative z-40 select-none">
-            <span class="text-xs font-mono font-bold tracking-tight">09:41</span>
-
-            <!-- Dynamic Island pill -->
-            <div class="absolute left-1/2 -translate-x-1/2 top-2 w-[114px] h-[30px] bg-black rounded-full flex items-center justify-between px-3 text-white shadow-sm">
-              <div class="w-2.5 h-2.5 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center">
-                <div class="w-1 h-1 rounded-full bg-neutral-700"></div>
-              </div>
-              <div class="w-2.5 h-2.5 rounded-full bg-neutral-900 border border-neutral-800"></div>
-            </div>
-
-            <!-- Status Bar Icons -->
-            <div class="flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2 20h.01"></path>
-                <path d="M7 20v-4"></path>
-                <path d="M12 20v-8"></path>
-                <path d="M17 20V8"></path>
-                <path d="M22 4v16"></path>
-              </svg>
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 20h.01"></path>
-                <path d="M2 8.82a15 15 0 0 1 20 0"></path>
-                <path d="M5 12.859a10 10 0 0 1 14 0"></path>
-                <path d="M8.5 16.429a5 5 0 0 1 7 0"></path>
-              </svg>
-              <div class="w-5 h-2.5 rounded-sm border border-black p-0.5 flex items-center">
-                <div class="h-full w-full bg-black rounded-2xs"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Inner App Container -->
-          <div class="w-full flex-1 flex flex-col overflow-hidden relative bg-white">
+  <body class="w-full bg-white text-black font-sans overflow-x-hidden selection:bg-black selection:text-white">
+    <main id="app-shell" class="w-full flex flex-col overflow-hidden relative bg-white">
             <!-- Persistent Top Bar -->
             <div id="app-topbar" class="sticky top-0 z-30 w-full bg-white border-b-2 border-black px-3 py-2.5 flex items-center justify-between min-h-[52px]">
               <div class="w-12 flex items-center justify-start">
@@ -1781,12 +1677,12 @@
             <div class="flex-1 flex flex-col overflow-hidden relative">
               <!-- 1. PAGINA SFIDE -->
               <section id="page-sfide" class="app-screen flex-1 overflow-y-auto px-4 py-4 space-y-5 bg-white text-black">
-                <div class="flex items-center justify-between border-b-2 border-black pb-2">
-                  <h2 class="text-xl font-black uppercase tracking-tight text-black font-sans">
+                <div class="flex items-center gap-2 pb-1 border-b border-neutral-300">
+                  <h2 class="text-xs font-mono font-bold uppercase tracking-wider text-black">
                     Le mie sfide
                   </h2>
-                  <span class="text-[10px] font-mono border border-black px-1.5 py-0.5 rounded bg-neutral-100 font-bold">
-                    LIVELLO 1 · INIZIATO
+                  <span class="text-[10px] font-mono border border-black px-1.5 py-0.5 rounded bg-neutral-100 font-bold ml-auto">
+                    LIVELLO 1
                   </span>
                 </div>
 
@@ -1819,12 +1715,9 @@
               <!-- 3. PAGINA CASA -->
               <section id="page-casa" class="app-screen hidden flex-1 flex-col justify-between p-4 bg-white text-black overflow-y-auto">
                 <div class="border-b-2 border-black pb-2 mb-3">
-                  <div class="flex items-center justify-between">
+                  <div>
                     <span class="text-xs font-mono font-bold uppercase tracking-wider text-black">
-                      Planimetria Casa · Wireframe
-                    </span>
-                    <span id="casa-placed-count" class="text-[10px] font-mono border border-black px-1.5 py-0.5 rounded bg-neutral-100 font-bold">
-                      1 OGGETTI INSERITI
+                      Planimetria Casa
                     </span>
                   </div>
                   <p class="text-xs text-neutral-600 mt-1">
@@ -1833,31 +1726,14 @@
                 </div>
 
                 <!-- Interactive House Room Blueprint -->
-                <div class="flex-1 min-h-[320px] border-2 border-black rounded-3xl bg-neutral-50 relative p-4 flex flex-col justify-between overflow-hidden shadow-[4px_4px_0px_#000]">
+                <div class="flex-1 min-h-[320px] border-2 border-black rounded-3xl bg-neutral-50 relative p-4 flex flex-col justify-center overflow-hidden shadow-[4px_4px_0px_#000]">
                   <div class="absolute inset-0 opacity-20 pointer-events-none wireframe-blueprint"></div>
 
-                  <div class="relative z-10 flex items-center justify-between">
-                    <span class="text-[10px] font-mono bg-white border border-black px-2 py-0.5 rounded font-bold">
-                      STANZA_PRINCIPALE // ZONA_A
-                    </span>
-                    <span class="text-[10px] font-mono text-neutral-500">
-                      SCALA 1:50
-                    </span>
-                  </div>
-
                   <div id="casa-room-items" class="relative z-10 my-auto py-4"></div>
-
-                  <div class="relative z-10 flex items-center justify-between pt-2 border-t border-black/40 text-[9px] font-mono text-neutral-600">
-                    <span>PORTA_INGRESSO [APERTURA 90°]</span>
-                    <span>PARETE_NORD</span>
-                  </div>
                 </div>
 
                 <!-- Bottom 2 square rounded buttons: Arredi & Negozio -->
                 <div class="pt-4">
-                  <p class="text-[11px] font-mono font-bold text-center uppercase tracking-wider text-neutral-600 mb-2">
-                    Gestione Casa &amp; Acquisti
-                  </p>
                   <div class="grid grid-cols-2 gap-4">
                     <button
                       id="btn-casa-arredi"
@@ -1899,7 +1775,7 @@
 
               <!-- 4. PAGINA ARREDI -->
               <section id="page-arredi" class="app-screen hidden flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-white text-black">
-                <div class="border-b-2 border-black pb-2 flex items-center justify-between">
+                <div class="border-b-2 border-black pb-2">
                   <div>
                     <span class="text-xs font-mono font-bold uppercase tracking-wider text-black">
                       I Tuoi Arredi
@@ -1908,9 +1784,6 @@
                       Tocca un oggetto per posizionarlo o toglierlo dalla Casa.
                     </p>
                   </div>
-                  <span id="arredi-count-badge" class="text-[10px] font-mono border border-black px-1.5 py-0.5 rounded bg-neutral-100 font-bold">
-                    1 ACQUISTATI
-                  </span>
                 </div>
 
                 <div id="arredi-content"></div>
@@ -1937,16 +1810,6 @@
                   <div id="negozio-feedback" class="hidden mb-3 p-2.5 bg-black text-white border-2 border-black rounded-xl text-center text-xs font-mono font-bold uppercase tracking-wider items-center justify-center gap-2"></div>
 
                   <div id="negozio-content"></div>
-                </div>
-
-                <div id="negozio-footer-link" class="pt-4 border-t border-dashed border-neutral-300">
-                  <button
-                    id="btn-negozio-to-arredi"
-                    type="button"
-                    class="w-full py-2.5 bg-neutral-100 hover:bg-neutral-200 border-2 border-black rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-black flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <span>Vedi i tuoi Arredi ➔</span>
-                  </button>
                 </div>
               </section>
 
@@ -2130,7 +1993,7 @@
 
               <!-- 9. PAGINA DATI -->
               <section id="page-dati" class="app-screen hidden flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-white text-black">
-                <div class="border-b-2 border-black pb-2 flex items-center justify-between">
+                <div class="border-b-2 border-black pb-2">
                   <div>
                     <span class="text-xs font-mono font-bold uppercase tracking-wider text-black">
                       Modifica Dati Account
@@ -2139,9 +2002,6 @@
                       I cambiamenti verranno aggiornati nella scheda del tuo Profilo.
                     </p>
                   </div>
-                  <span class="text-[10px] font-mono border border-black px-1.5 py-0.5 rounded bg-neutral-100 font-bold">
-                    LIVELLO 1
-                  </span>
                 </div>
 
                 <div id="dati-saved-banner" class="hidden p-3 bg-black text-white border-2 border-black rounded-xl text-center text-xs font-mono font-bold uppercase tracking-wider items-center justify-center gap-2">
@@ -2149,7 +2009,7 @@
                 </div>
 
                 <div class="flex flex-col items-center justify-center py-2">
-                  <div class="relative w-20 h-20 rounded-2xl border-2 border-black bg-neutral-100 flex items-center justify-center overflow-hidden mb-2 shadow-[2px_2px_0px_#000]">
+                  <div class="relative w-20 h-20 rounded-2xl border-2 border-black bg-neutral-100 flex items-center justify-center overflow-hidden shadow-[2px_2px_0px_#000]">
                     <svg class="w-10 h-10 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
                       <circle cx="12" cy="7" r="4"></circle>
@@ -2166,9 +2026,6 @@
                       </svg>
                     </button>
                   </div>
-                  <span class="text-[10px] font-mono text-neutral-500 uppercase">
-                    [FOTO_PROFILO_WIREFRAME]
-                  </span>
                 </div>
 
                 <form id="dati-form" class="space-y-4">
@@ -2220,7 +2077,7 @@
 
               <!-- 10. PAGINA PREFERENZE -->
               <section id="page-preferenze" class="app-screen hidden flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-white text-black">
-                <div class="border-b-2 border-black pb-2 flex items-center justify-between">
+                <div class="border-b-2 border-black pb-2">
                   <div>
                     <span class="text-xs font-mono font-bold uppercase tracking-wider text-black">
                       Personalizzazione Sfide
@@ -2229,9 +2086,6 @@
                       Scegli abitudini, hobby e piaceri per generare sfide su misura.
                     </p>
                   </div>
-                  <span id="preferenze-count-badge" class="text-[10px] font-mono border border-black px-1.5 py-0.5 rounded bg-neutral-100 font-bold">
-                    4 SCELTI
-                  </span>
                 </div>
 
                 <div id="preferenze-saved-banner" class="hidden p-2.5 bg-black text-white border-2 border-black rounded-xl text-center text-xs font-mono font-bold uppercase tracking-wider items-center justify-center gap-2">
@@ -2272,7 +2126,7 @@
 
               <!-- 11. PAGINA NOTIFICHE -->
               <section id="page-notifiche" class="app-screen hidden flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-white text-black">
-                <div class="border-b-2 border-black pb-2 flex items-center justify-between">
+                <div class="border-b-2 border-black pb-2">
                   <div>
                     <span class="text-xs font-mono font-bold uppercase tracking-wider text-black">
                       Gestione Avvisi
@@ -2281,9 +2135,6 @@
                       Configura notifiche push e promemoria sfide quotidiane.
                     </p>
                   </div>
-                  <span class="text-[10px] font-mono border border-black px-1.5 py-0.5 rounded bg-neutral-100 font-bold">
-                    PUSH ATTIVE
-                  </span>
                 </div>
 
                 <div id="notifiche-saved-banner" class="hidden p-2.5 bg-black text-white border-2 border-black rounded-xl text-center text-xs font-mono font-bold uppercase tracking-wider items-center justify-center gap-2">
@@ -2405,8 +2256,8 @@
             >
               <div class="relative w-full max-w-[340px] bg-white border-2 border-black rounded-2xl shadow-[6px_6px_0px_#000] p-5 overflow-hidden animate-pop-in">
                 <div class="flex items-center justify-between pb-3 mb-3 border-b-2 border-black">
-                  <span id="modal-challenge-cat" class="text-[10px] font-mono uppercase bg-neutral-200 border border-black px-1.5 py-0.5 font-bold">
-                    POP-UP // GIORNALIERE
+                  <span id="modal-challenge-cat" class="text-[10px] font-mono uppercase bg-neutral-100 border border-black px-1.5 py-0.5 font-bold">
+                    GIORNALIERE
                   </span>
                   <div class="flex items-center gap-1">
                     <button
@@ -2433,13 +2284,6 @@
 
                 <!-- Error / Retry State -->
                 <div id="popup-error-view" class="hidden py-8 flex-col items-center justify-center text-center">
-                  <div class="w-12 h-12 rounded-full border-2 border-black bg-neutral-100 flex items-center justify-center mb-3">
-                    <svg class="w-6 h-6 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="12" cy="12" r="10"></circle>
-                      <line x1="12" x2="12" y1="8" y2="12"></line>
-                      <line x1="12" x2="12.01" y1="16" y2="16"></line>
-                    </svg>
-                  </div>
                   <p class="text-xs font-mono text-neutral-600 mb-4 px-2">
                     Errore di caricamento del pop-up e malfunzionamento del bottone.
                   </p>
@@ -2466,16 +2310,6 @@
                       Sfida
                     </h2>
                     <p id="modal-challenge-desc" class="text-xs font-normal text-neutral-700 leading-relaxed border-l-2 border-black pl-2.5 py-0.5 bg-neutral-50 mb-3"></p>
-
-                    <div class="relative w-full border-2 border-dashed border-black/80 bg-neutral-100 flex items-center justify-center overflow-hidden aspect-[16/7] rounded-lg mb-3">
-                      <svg class="absolute inset-0 w-full h-full pointer-events-none text-neutral-300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-                        <line x1="0" y1="0" x2="100%" y2="100%" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"></line>
-                        <line x1="100%" y1="0" x2="0" y2="100%" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"></line>
-                      </svg>
-                      <div class="relative z-10 px-2 py-1 bg-white border border-black text-[11px] font-mono tracking-wider font-semibold text-black uppercase">
-                        [ SCHEMA_SFIDA ]
-                      </div>
-                    </div>
 
                     <div class="flex items-center justify-between text-xs font-mono bg-neutral-100 border border-black p-2 rounded-lg">
                       <span class="font-medium text-neutral-800">Ricompensa:</span>
@@ -2516,7 +2350,7 @@
               <div class="relative w-full max-w-[340px] bg-white border-2 border-black rounded-2xl shadow-[6px_6px_0px_#000] p-5 overflow-hidden animate-pop-in">
                 <div class="flex items-center justify-between pb-3 mb-3 border-b-2 border-black">
                   <span class="text-[10px] font-mono uppercase bg-black text-white px-2 py-0.5 rounded font-bold">
-                    SFIDA IN CORSO
+                    IN CORSO
                   </span>
                   <button
                     id="btn-close-accepted-modal"
@@ -2566,7 +2400,7 @@
                       type="button"
                       class="w-full py-2 px-4 bg-white text-neutral-700 hover:bg-neutral-100 border-2 border-black rounded-xl font-semibold text-xs tracking-wide cursor-pointer transition-all flex items-center justify-center gap-1.5"
                     >
-                      <span>Annulla la sfida</span>
+                      <span>Annulla</span>
                     </button>
                   </div>
 
@@ -2580,7 +2414,6 @@
                       <div class="w-6 h-6 rounded-full border border-white flex items-center justify-center opacity-60">
                         <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
                       </div>
-                      <span class="text-[10px] font-mono mt-2 text-neutral-300">INQUADRA E SCATTA</span>
                     </div>
 
                     <div class="flex gap-2 justify-center">
@@ -2589,7 +2422,7 @@
                         type="button"
                         class="py-2 px-4 bg-white text-black font-bold text-xs rounded-lg uppercase tracking-wider flex items-center gap-1.5 hover:bg-neutral-200 cursor-pointer"
                       >
-                        <span>Scatta</span>
+                        <span>SCATTA / IMPORTA</span>
                       </button>
                       <button
                         id="btn-cancel-camera"
@@ -2671,20 +2504,7 @@
                 </div>
               </div>
             </div>
-          </div>
-
-          <!-- iOS Home Indicator Bar -->
-          <div class="w-full h-6 bg-white shrink-0 flex items-center justify-center pb-1 relative z-40 select-none">
-            <div class="w-32 h-1 bg-black/80 rounded-full"></div>
-          </div>
-        </div>
-      </div>
     </main>
-
-    <!-- Footer Specs Note -->
-    <footer class="relative z-10 text-center py-4 text-xs font-mono text-neutral-600">
-      Wireframe Low-Fidelity · Specifica iPhone 17 Pro Max · Tutti i pulsanti sono interattivi (Single-File HTML5)
-    </footer>
 
     <!-- Vanilla JavaScript Application Logic -->
     <script>
@@ -2702,7 +2522,6 @@
             selectedAvailableChallengeId: null,
             selectedAcceptedChallengeId: null,
             selectedLockedLandId: null,
-            zoomFit: true,
             challenges: [
               {
                 id: 'ch-coffee',
@@ -2967,18 +2786,6 @@
             }
           });
 
-          // Quick Nav active state
-          document.querySelectorAll('.quick-nav-btn').forEach(function (btn) {
-            const target = btn.getAttribute('data-nav');
-            if (target === state.currentPage) {
-              btn.className =
-                'quick-nav-btn px-2 py-0.5 rounded-md border text-[11px] font-mono whitespace-nowrap shrink-0 transition-colors cursor-pointer bg-black text-white border-black font-bold';
-            } else {
-              btn.className =
-                'quick-nav-btn px-2 py-0.5 rounded-md border text-[11px] font-mono whitespace-nowrap shrink-0 transition-colors cursor-pointer bg-white text-neutral-700 border-neutral-300 hover:border-black';
-            }
-          });
-
           // TopBar title, back arrow, and coin counter
           const isMainTab = MAIN_TABS.indexOf(state.currentPage) !== -1;
           const showCoins =
@@ -3076,21 +2883,11 @@
 
           if (accepted.length === 0) {
             heroArea.innerHTML =
-              '<div class="w-full border-2 border-dashed border-black rounded-2xl p-5 text-center bg-neutral-50 flex flex-col items-center justify-center min-h-[110px]">' +
+              '<div class="w-full py-3 text-center flex items-center justify-center">' +
               '<span class="text-sm font-mono font-bold uppercase tracking-wider text-black">Let’s Go! Inizia una nuova sfida</span>' +
-              '<p class="text-xs font-mono text-neutral-500 mt-1 max-w-[260px]">Scegli una sfida tra giornaliere, settimanali o mensili qui sotto per cominciare.</p>' +
               '</div>';
           } else {
-            let cardsHtml =
-              '<div class="space-y-2">' +
-              '<div class="flex items-center justify-between">' +
-              '<span class="text-xs font-mono font-bold uppercase tracking-wide text-black flex items-center gap-1.5">' +
-              '<span class="w-2 h-2 rounded-full bg-black inline-block"></span>' +
-              'Sfida Accettata (Tocca per scattare foto o annullare):</span>' +
-              '<span class="text-[10px] font-mono bg-black text-white px-1.5 py-0.5 rounded font-bold">' +
-              accepted.length +
-              ' ATTIVA</span>' +
-              '</div>';
+            let cardsHtml = '<div class="space-y-2">';
 
             accepted.forEach(function (ch) {
               cardsHtml +=
@@ -3101,25 +2898,19 @@
                 '. Clicca per completare o annullare." ' +
                 'class="sfida-accepted-card w-full bg-neutral-100 border-2 border-black rounded-2xl p-3.5 shadow-[4px_4px_0px_#000] hover:bg-neutral-200 active:translate-y-0.5 transition-all cursor-pointer text-left flex items-center justify-between gap-3">' +
                 '<div class="flex-1 min-w-0">' +
-                '<div class="flex items-center gap-2 mb-1">' +
-                '<span class="text-[10px] font-mono font-bold uppercase bg-black text-white px-2 py-0.5 rounded">In Corso</span>' +
-                '<span class="text-xs font-mono text-neutral-600 font-semibold">+' +
-                ch.rewardCoins +
-                ' monete</span>' +
-                '</div>' +
+                '<div class="flex items-center gap-2 flex-wrap">' +
                 '<h3 class="text-sm font-bold text-black leading-tight">' +
                 escapeHtml(ch.title) +
                 '</h3>' +
+                '<span class="text-xs font-mono text-neutral-600 font-semibold shrink-0">+' +
+                ch.rewardCoins +
+                ' monete</span>' +
+                '</div>' +
                 '<p class="text-xs text-neutral-700 line-clamp-1 mt-0.5">' +
                 escapeHtml(ch.description) +
                 '</p>' +
                 '</div>' +
-                '<div class="w-10 h-10 rounded-xl border-2 border-black bg-white flex flex-col items-center justify-center shrink-0">' +
-                '<svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-                '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>' +
-                '<circle cx="12" cy="13" r="3"></circle>' +
-                '</svg>' +
-                '</div>' +
+                '<span class="text-[10px] font-mono font-bold uppercase bg-black text-white px-2 py-0.5 rounded shrink-0">In Corso</span>' +
                 '</button>';
             });
 
@@ -3162,25 +2953,19 @@
                   '" aria-label="Sfida: ' +
                   escapeHtml(ch.title) +
                   '. Clicca per visualizzare i dettagli." ' +
-                  'class="sfida-available-card w-full bg-white border-2 border-black rounded-2xl p-3 shadow-[2px_2px_0px_#000] hover:bg-neutral-50 active:translate-y-0.5 transition-all cursor-pointer text-left flex items-center justify-between gap-3 group">' +
+                  'class="sfida-available-card w-full bg-white border-2 border-black rounded-2xl p-3 shadow-[2px_2px_0px_#000] hover:bg-neutral-50 active:translate-y-0.5 transition-all cursor-pointer text-left">' +
                   '<div class="flex-1 min-w-0">' +
-                  '<div class="flex items-center gap-1.5 mb-1">' +
-                  '<span class="text-[10px] font-mono uppercase bg-neutral-100 border border-black px-1.5 py-0.5 rounded font-bold">' +
-                  escapeHtml(cat.key) +
-                  '</span>' +
-                  '<span class="text-xs font-mono font-bold text-black">+' +
-                  ch.rewardCoins +
-                  ' ¢</span>' +
-                  '</div>' +
+                  '<div class="flex items-center gap-2 flex-wrap">' +
                   '<h4 class="text-xs font-bold text-black leading-snug">' +
                   escapeHtml(ch.title) +
                   '</h4>' +
+                  '<span class="text-xs font-mono font-bold text-black shrink-0">+' +
+                  ch.rewardCoins +
+                  ' ¢</span>' +
+                  '</div>' +
                   '<p class="text-[11px] text-neutral-600 line-clamp-1 mt-0.5">' +
                   escapeHtml(ch.description) +
                   '</p>' +
-                  '</div>' +
-                  '<div class="w-8 h-8 rounded-lg border border-black bg-neutral-100 flex items-center justify-center shrink-0 group-hover:bg-black group-hover:text-white transition-colors">' +
-                  '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>' +
                   '</div>' +
                   '</button>';
               });
@@ -3201,22 +2986,13 @@
               html +=
                 '<button type="button" id="btn-goland-open-casa" aria-label="Apri la tua Casa" ' +
                 'class="w-full bg-white border-2 border-black rounded-2xl p-4 shadow-[4px_4px_0px_#000] hover:bg-neutral-50 active:translate-y-0.5 transition-all cursor-pointer text-left relative overflow-hidden group">' +
-                '<div class="flex items-center justify-between mb-2">' +
-                '<div class="flex items-center gap-2">' +
+                '<div class="flex items-center gap-2 mb-2">' +
                 '<div class="w-8 h-8 rounded-lg border-2 border-black bg-neutral-100 flex items-center justify-center">' +
                 '<svg class="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>' +
                 '</div>' +
-                '<div>' +
-                '<span class="text-[10px] font-mono bg-black text-white px-1.5 py-0.5 rounded font-bold uppercase">Zona 1 · Sbloccata</span>' +
-                '<h3 class="text-base font-bold text-black leading-tight mt-0.5">' +
+                '<h3 class="text-base font-bold text-black leading-tight">' +
                 escapeHtml(land.name) +
                 '</h3>' +
-                '</div>' +
-                '</div>' +
-                '<div class="flex items-center text-xs font-mono font-bold text-black gap-1 group-hover:translate-x-0.5 transition-transform">' +
-                '<span>Entra</span>' +
-                '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>' +
-                '</div>' +
                 '</div>' +
                 '<p class="text-xs text-neutral-600 mb-3">' +
                 escapeHtml(land.description) +
@@ -3246,36 +3022,28 @@
                   ? 'bg-neutral-50 hover:bg-neutral-100'
                   : 'bg-neutral-100 hover:bg-neutral-200') +
                 '">' +
-                '<div class="flex items-center justify-between mb-2">' +
-                '<span class="text-[10px] font-mono uppercase bg-neutral-200 border border-black px-1.5 py-0.5 rounded font-bold">Zona ' +
-                land.id +
-                ' · ' +
-                (unlocked ? 'SBLOCCATA' : 'BLOCCATA') +
-                '</span>' +
+                '<div class="flex items-center justify-between gap-3">' +
+                '<div class="flex-1 min-w-0">' +
+                '<div class="flex items-center gap-2 flex-wrap">' +
+                '<h3 class="text-base font-bold text-black leading-tight">' +
+                escapeHtml(land.name) +
+                '</h3>' +
                 (!unlocked
-                  ? '<div class="flex items-center gap-1 text-xs font-mono font-bold text-black"><div class="w-3.5 h-3.5 rounded-full border border-black bg-white flex items-center justify-center text-[9px]">¢</div><span>' +
+                  ? '<div class="flex items-center gap-1 text-xs font-mono font-bold text-black shrink-0"><div class="w-3.5 h-3.5 rounded-full border border-black bg-white flex items-center justify-center text-[9px]">¢</div><span>' +
                     land.unlockCost +
                     '</span></div>'
                   : '') +
                 '</div>' +
-                '<div class="flex items-center justify-between">' +
-                '<div>' +
-                '<h3 class="text-base font-bold text-black">' +
-                escapeHtml(land.name) +
-                '</h3>' +
                 '<p class="text-xs text-neutral-600 mt-0.5">' +
                 escapeHtml(land.description) +
                 '</p>' +
                 '</div>' +
-                '<div class="w-12 h-12 rounded-xl border-2 border-black bg-white flex items-center justify-center shrink-0 ml-3 shadow-[2px_2px_0px_#000]">' +
+                '<div class="w-12 h-12 rounded-xl border-2 border-black bg-white flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#000]">' +
                 (unlocked
                   ? '<svg class="w-6 h-6 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>'
                   : '<svg class="w-6 h-6 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>') +
                 '</div>' +
                 '</div>' +
-                (!unlocked
-                  ? '<div class="mt-3 pt-2 border-t border-dashed border-neutral-400 flex items-center justify-between text-[11px] font-mono text-neutral-700"><span>Tocca per comprare e sbloccare</span><span class="font-bold underline">Sblocca ➔</span></div>'
-                  : '') +
                 '</button>';
             }
           });
@@ -3287,8 +3055,6 @@
           const placed = state.arredi.filter(function (a) {
             return a.isPlacedInCasa;
           });
-          document.getElementById('casa-placed-count').textContent =
-            placed.length + ' OGGETTI INSERITI';
           document.getElementById('casa-arredi-owned-label').textContent =
             state.arredi.length + ' posseduti';
 
@@ -3319,8 +3085,6 @@
         }
 
         function renderArrediPage() {
-          document.getElementById('arredi-count-badge').textContent =
-            state.arredi.length + ' ACQUISTATI';
           const contentEl = document.getElementById('arredi-content');
 
           if (state.arredi.length === 0) {
@@ -3363,7 +3127,7 @@
               '<div class="w-full mt-2 py-1 px-2 rounded-lg border border-black text-[10px] font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1 ' +
               (isPlaced ? 'bg-black text-white' : 'bg-white text-black') +
               '">' +
-              (isPlaced ? '<span>✓ Arreda Casa ✓</span>' : '<span>+ Posiziona</span>') +
+              (isPlaced ? '<span>Arreda Casa</span>' : '<span>+ Posiziona</span>') +
               '</div>' +
               '</button>';
           });
@@ -3376,10 +3140,8 @@
             state.profile.coins + ' monete';
 
           const contentEl = document.getElementById('negozio-content');
-          const footerEl = document.getElementById('negozio-footer-link');
 
           if (state.negozio.length === 0) {
-            footerEl.classList.add('hidden');
             contentEl.innerHTML =
               '<div class="py-20 flex flex-col items-center justify-center text-center">' +
               '<div class="w-16 h-16 rounded-full border-2 border-black bg-neutral-100 flex items-center justify-center mb-3 shadow-[3px_3px_0px_#000]">' +
@@ -3392,7 +3154,6 @@
             return;
           }
 
-          footerEl.classList.remove('hidden');
           let html = '<div class="space-y-3">';
           state.negozio.forEach(function (item) {
             const canAfford = state.profile.coins >= item.cost;
@@ -3453,25 +3214,11 @@
               '" aria-label="Apri dettaglio sfida: ' +
               escapeHtml(entry.title) +
               '" ' +
-              'class="diary-entry-card aspect-square bg-white border-2 border-black rounded-2xl p-3 shadow-[3px_3px_0px_#000] hover:bg-neutral-50 active:translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between text-left group">' +
-              '<div class="w-full flex-1 rounded-xl border border-black bg-neutral-100 overflow-hidden flex flex-col items-center justify-center relative p-1.5">' +
+              'class="diary-entry-card aspect-square bg-white border-2 border-black rounded-2xl p-2.5 shadow-[3px_3px_0px_#000] hover:bg-neutral-50 active:translate-y-0.5 transition-all cursor-pointer flex items-center justify-center group">' +
+              '<div class="w-full h-full rounded-xl border border-black bg-neutral-100 overflow-hidden flex items-center justify-center relative p-2">' +
               (isCoffee
-                ? '<svg viewBox="0 0 100 80" class="w-12 h-10 stroke-black fill-none" stroke-width="2"><ellipse cx="50" cy="25" rx="20" ry="6" fill="#fff"></ellipse><path d="M30 25 L 35 60 Q 50 68, 65 60 L 70 25" fill="#fff"></path><path d="M70 30 Q 82 35, 80 48 Q 78 56, 66 54"></path><ellipse cx="50" cy="65" rx="30" ry="8" fill="#fff"></ellipse></svg>'
-                : '<svg class="w-6 h-6 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg><span class="text-[9px] font-mono text-neutral-500 mt-1 uppercase">[FOTO_SFIDA]</span>') +
-              '<div class="absolute top-1 left-1 bg-black text-white text-[8px] font-mono px-1 rounded">RAW</div>' +
-              '</div>' +
-              '<div class="mt-2 w-full">' +
-              '<h3 class="text-xs font-bold text-black leading-snug line-clamp-2">' +
-              escapeHtml(entry.title) +
-              '</h3>' +
-              '<div class="flex items-center justify-between text-[10px] font-mono text-neutral-500 mt-0.5">' +
-              '<span>' +
-              escapeHtml(entry.completedAt) +
-              '</span>' +
-              '<span class="font-bold text-black">+' +
-              entry.rewardCoins +
-              ' ¢</span>' +
-              '</div>' +
+                ? '<svg viewBox="0 0 100 80" class="w-20 h-16 stroke-black fill-none" stroke-width="2"><ellipse cx="50" cy="25" rx="20" ry="6" fill="#fff"></ellipse><path d="M30 25 L 35 60 Q 50 68, 65 60 L 70 25" fill="#fff"></path><path d="M70 30 Q 82 35, 80 48 Q 78 56, 66 54"></path><ellipse cx="50" cy="65" rx="30" ry="8" fill="#fff"></ellipse></svg>'
+                : '<svg viewBox="0 0 100 80" class="w-20 h-16 text-black stroke-black fill-none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="90" height="60" rx="4" fill="#fff"></rect><circle cx="30" cy="28" r="8" fill="none" stroke-width="2"></circle><path d="M10 65 L 40 38 L 65 65"></path><path d="M50 65 L 75 46 L 90 65"></path><line x1="5" y1="65" x2="95" y2="65" stroke-width="2"></line></svg>') +
               '</div>' +
               '</button>';
           });
@@ -3511,7 +3258,6 @@
               '<ellipse cx="45" cy="122" rx="7" ry="5" transform="rotate(-25 45 122)" fill="#18181b"></ellipse>' +
               '<ellipse cx="155" cy="124" rx="6" ry="4" transform="rotate(30 155 124)" fill="#18181b"></ellipse>' +
               '</svg>' +
-              '<div class="absolute bottom-2 right-2 bg-black text-white text-[10px] font-mono px-2 py-0.5 rounded">FOTO_VERIFICATA_#0815.RAW</div>' +
               '</div>'
             : '<div class="relative bg-neutral-100 border-2 border-black rounded-xl flex flex-col items-center justify-center p-4 overflow-hidden w-full h-64 shadow-[4px_4px_0px_#000]">' +
               '<svg viewBox="0 0 100 80" class="w-20 h-16 text-black stroke-black fill-none mb-2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
@@ -3584,9 +3330,6 @@
         }
 
         function renderPreferenzePage() {
-          document.getElementById('preferenze-count-badge').textContent =
-            state.preferences.hobbies.length + ' SCELTI';
-
           const hobbiesEl = document.getElementById('preferenze-hobbies-list');
           let hHtml = '';
           AVAILABLE_HOBBIES.forEach(function (h) {
@@ -3724,7 +3467,7 @@
           detailErrorMode = false;
 
           document.getElementById('modal-challenge-cat').textContent =
-            'POP-UP // ' + ch.category.toUpperCase();
+            ch.category.toUpperCase();
           document.getElementById('modal-challenge-title').textContent =
             ch.title;
           document.getElementById('modal-challenge-desc').textContent =
@@ -3842,47 +3585,6 @@
         /* =========================================================
          * 5. EVENT DELEGATION & HANDLERS
          * ========================================================= */
-        // Top workbench actions
-        document
-          .getElementById('btn-zoom-toggle')
-          .addEventListener('click', function () {
-            state.zoomFit = !state.zoomFit;
-            const wrapper = document.getElementById('phone-scale-wrapper');
-            const label = document.getElementById('zoom-label');
-            const zIn = document.getElementById('icon-zoom-in');
-            const zOut = document.getElementById('icon-zoom-out');
-            if (state.zoomFit) {
-              wrapper.className =
-                'relative z-10 transition-transform origin-top scale-[0.78] sm:scale-[0.80]';
-              label.textContent = 'Zoom 100%';
-              zIn.classList.remove('hidden');
-              zOut.classList.add('hidden');
-            } else {
-              wrapper.className =
-                'relative z-10 transition-transform origin-top scale-100';
-              label.textContent = 'Adatta Schermo';
-              zIn.classList.add('hidden');
-              zOut.classList.remove('hidden');
-            }
-          });
-
-        document
-          .getElementById('btn-reset-demo')
-          .addEventListener('click', function () {
-            state = createInitialState();
-            renderAll();
-          });
-
-        // Quick nav bar
-        document
-          .getElementById('quick-nav-bar')
-          .addEventListener('click', function (e) {
-            const btn = e.target.closest('.quick-nav-btn');
-            if (!btn) return;
-            const page = btn.getAttribute('data-nav');
-            if (page) navigateTo(page);
-          });
-
         // TopBar back button
         document
           .getElementById('topbar-back-btn')
@@ -3964,10 +3666,7 @@
         document
           .getElementById('page-negozio')
           .addEventListener('click', function (e) {
-            if (
-              e.target.closest('#btn-negozio-to-arredi') ||
-              e.target.closest('#btn-negozio-empty-arredi')
-            ) {
+            if (e.target.closest('#btn-negozio-empty-arredi')) {
               navigateTo('arredi');
               return;
             }
